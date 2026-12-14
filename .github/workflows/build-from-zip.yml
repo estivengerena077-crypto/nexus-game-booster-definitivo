@@ -21,7 +21,11 @@ jobs:
       - name: Extraer proyecto
         run: |
           unzip -q "NexusGameBooster (2).zip" -d source
-
+      - name: Corregir Properties
+        run: |
+          FILE="source/NexusGameBooster/app/build.gradle.kts"
+          sed -i '1i import java.util.Properties' "$FILE"
+          sed -i 's/java\.util\.Properties()/Properties()/' "$FILE"
       - name: Compilar APK
         run: |
           cd source
